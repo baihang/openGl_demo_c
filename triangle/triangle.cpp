@@ -70,11 +70,20 @@ unsigned int triangleProgram(){
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glBindVertexArray(0);
 
-    glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+    // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
 
 
     return shaderProgram;
+}
+
+void dynamicColor(unsigned int program){
+    float time = glfwGetTime();
+    float green = (sin(time) / 2.0f) + 0.5f;
+    float red = (cos(time) / 2.0f) + 0.5f;
+    int colorLocation = glGetUniformLocation(program, "outColor");
+    glUseProgram(program);
+    glUniform4f(colorLocation, red, green, 0.0f, 1.0f);
 }
 
 void draw(unsigned int shaderProgram){
@@ -86,6 +95,8 @@ void draw(unsigned int shaderProgram){
     // glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
     //The last argument allows us to specify an offset in the EBO
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+
+    dynamicColor(shaderProgram);
     // glBindVertexArray(0);
 }
 
@@ -115,9 +126,10 @@ unsigned int createProgram(){
     fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
     const char* fragmentShaderSource = "#version 330 core\n"
     "out vec4 FragColor;\n"
+    "uniform vec4 outColor;\n"
     "void main()\n" 
     "{\n"
-    "   FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
+    "   FragColor = outColor;\n"
     "}\n\0";
     glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
     glCompileShader(fragmentShader);
