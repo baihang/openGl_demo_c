@@ -7,7 +7,7 @@
 class TextureShader
 {
 
-    unsigned int VBO, VAO, EBO, texture;
+    unsigned int VBO, VAO, EBO, texture1, texture2;
     Shader myShader = Shader("triangle/vertex_texture.glsl", "triangle/fragment_texture.glsl");
 
 public:
@@ -46,10 +46,17 @@ public:
         glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void *)(6 * sizeof(float)));
         glEnableVertexAttribArray(2);
 
-        texture = textureCreate();
+        stbi_set_flip_vertically_on_load(true);
+        texture1 = textureCreate("res/wood_image.jpg");
+        texture2 = textureCreate("res/awesomeface.png", true);
+
+        //tell OpenGL to which texture unit each shader sampler belongs to by setting each sampler using glUniform1i
+        myShader.use();
+        myShader.setInt("ourTexture", 0);
+        myShader.setInt("ourTexture2", 1);
     }
 
-    unsigned int textureCreate()
+    unsigned int textureCreate(const char *fileName, bool alpha = false)
     {
         unsigned int texture;
         glGenTextures(1, &texture);
@@ -63,12 +70,20 @@ public:
 
         int width, height, nrChannels;
 
-        unsigned char *data = stbi_load("res/wood_image.jpg", &width, &height, &nrChannels, 0);
+        unsigned char *data = stbi_load(fileName, &width, &height, &nrChannels, 0);
 
         if (data)
         {
-            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+            if (alpha)
+            {
+                glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
+            }
+            else
+            {
+                glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+            }
             glGenerateMipmap(GL_TEXTURE_2D);
+            std::cout << "load texture " << fileName << std::endl;
         }
         else
         {
@@ -81,7 +96,12 @@ public:
 
     void draw()
     {
-        glBindTexture(GL_TEXTURE_2D, texture);
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, texture1);
+
+        glActiveTexture(GL_TEXTURE1);
+        glBindTexture(GL_TEXTURE_2D, texture2);
+
         myShader.use();
         glBindVertexArray(VAO);
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
