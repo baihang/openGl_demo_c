@@ -20,18 +20,17 @@ unsigned int VAO;
 
 unsigned int triangleProgram(){
     float vertices[] = {
-        0.5f, 0.5f, 0.0f,
-        0.5f, -0.5f, 0.0f,
-        -0.5f, -0.5f, 0.0f,
-        -0.5f, 0.5f, 0.0f,
+        0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0.0f,
+        0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f,
+        -0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f,
     };
 
     unsigned int indices[] = {
-        0, 1, 3,
-        1, 2, 3
+        0, 1, 2,
     };
 
 
+    //first param: how many ob we want to generate and stores them in a unsigned int array given as its second argument
     glGenVertexArrays(1, &VAO);
     glGenBuffers(1, &VBO);
     glGenBuffers(1, &EBO);
@@ -62,8 +61,11 @@ unsigned int triangleProgram(){
      * The fifth argument is known as the stride and tells us the space between consecutive vertex attributes. Since the next set of position data is located exactly 3 times the size of a float away we specify that value as the stride. Note that since we know that the array is tightly packed (there is no space between the next vertex attribute value) we could've also specified the stride as 0 to let OpenGL determine the stride (this only works when values are tightly packed). Whenever we have more vertex attributes we have to carefully define the spacing between each vertex attribute but we'll get to see more examples of that later on.
      * The last parameter is of type void* and thus requires that weird cast. This is the offset of where the position data begins in the buffer. Since the position data is at the start of the data array this value is just 0. We will explore this parameter in more detail later on
      */
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
+
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
+    glEnableVertexAttribArray(1);
 
     unsigned int shaderProgram = createProgram();
 
@@ -78,12 +80,12 @@ unsigned int triangleProgram(){
 }
 
 void dynamicColor(unsigned int program){
-    float time = glfwGetTime();
-    float green = (sin(time) / 2.0f) + 0.5f;
-    float red = (cos(time) / 2.0f) + 0.5f;
-    int colorLocation = glGetUniformLocation(program, "outColor");
-    glUseProgram(program);
-    glUniform4f(colorLocation, red, green, 0.0f, 1.0f);
+    // float time = glfwGetTime();
+    // float green = (sin(time) / 2.0f) + 0.5f;
+    // float red = (cos(time) / 2.0f) + 0.5f;
+    // int colorLocation = glGetUniformLocation(program, "outColor");
+    // glUseProgram(program);
+    // glUniform4f(colorLocation, red, green, 0.0f, 1.0f);
 }
 
 void draw(unsigned int shaderProgram){
@@ -106,9 +108,13 @@ unsigned int createProgram(){
     vertexShader = glCreateShader(GL_VERTEX_SHADER);
     const char* vertexShaderSource = "#version 330 core\n"
     "layout (location = 0) in vec3 aPos;\n"
+    "layout (location = 1) in vec3 aColor;\n"
+    "out vec3 outColor;\n"
     "void main()\n"
     "{\n"
     "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
+    "   outColor = aColor;\n"
+
     "}\0";
     glShaderSource(vertexShader, 1, &vertexShaderSource, NULL);
     glCompileShader(vertexShader);
@@ -126,10 +132,10 @@ unsigned int createProgram(){
     fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
     const char* fragmentShaderSource = "#version 330 core\n"
     "out vec4 FragColor;\n"
-    "uniform vec4 outColor;\n"
+    "in vec3 outColor;\n"
     "void main()\n" 
     "{\n"
-    "   FragColor = outColor;\n"
+    "   FragColor = vec4(outColor, 1.0);\n"
     "}\n\0";
     glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
     glCompileShader(fragmentShader);

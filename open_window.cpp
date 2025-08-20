@@ -2,7 +2,7 @@
 #include <GLFW/glfw3.h>
 #include <stdio.h>
 #include <iostream>
-#include "triangle/triangle.cpp"
+#include "triangle/texture.cpp"
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height){
     glViewport(0, 0, width, height);
@@ -43,7 +43,7 @@ int main(){
 
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
-    unsigned int shaderProgram = triangleProgram();
+    TextureShader texture = TextureShader();
 
 
     while(!glfwWindowShouldClose(window)){
@@ -54,7 +54,7 @@ int main(){
         glClearColor(0.5f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
-        draw(shaderProgram);
+        texture.draw();
 
         //end
         glfwPollEvents();
