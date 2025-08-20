@@ -1,0 +1,170 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{amsmath}
+\title{first latex}
+\author{hang hang}
+\begin{document}
+\maketitle
+
+vector : +
+
+\[
+\begin{pmatrix}
+    1 \\
+    2 \\
+    3
+\end{pmatrix} + x = \begin{pmatrix}
+    1 + x \\
+    2 + x \\
+    3 + x
+\end{pmatrix}
+\]
+
+- :
+\[
+-\begin{pmatrix}
+    1 \\
+    2 \\
+    3
+\end{pmatrix} = \begin{pmatrix}
+    -1 \\
+    -2 \\
+    -3
+\end{pmatrix}
+\]
+
+dot product :
+
+\[
+v \cdot  k = \begin{Vmatrix}
+    v
+\end{Vmatrix} * \begin{Vmatrix}
+    k
+\end{Vmatrix} * con\theta
+\]
+
+\[
+\begin{pmatrix}
+    0.6 \\
+    -0.8 \\
+    0
+\end{pmatrix}  \cdot \begin{pmatrix}
+    0 \\
+    1 \\
+    0
+\end{pmatrix} = (0.6 * 0) + (-0.8 * 1) + (0 * 0)
+\]
+
+Cross Product :
+
+\[
+\begin{pmatrix}
+    1 \\
+    2 \\
+    3
+\end{pmatrix} \times \begin{pmatrix}
+    4 \\
+    5 \\
+    6
+\end{pmatrix} = \begin{pmatrix}
+    2 * 6 - 3 * 5 \\
+    3 * 4 - 1 * 6 \\
+    1 * 5 - 2 * 4
+\end{pmatrix}
+\]
+
+
+Matrices:
+
+addition + :
+
+\[
+\begin{bmatrix}
+    1 & 2 \\
+    3 & 4
+\end{bmatrix} + \begin{bmatrix}
+    5 & 6 \\
+    7 & 8
+\end{bmatrix} = \begin{bmatrix}
+    1 + 5 & 2 + 6 \\
+    3 + 7 & 4 + 8
+\end{bmatrix}
+\]
+
+Matrix-scalar products:
+\[
+2 \cdot \begin{bmatrix}
+    1 & 2 \\
+    3 & 4
+\end{bmatrix} = \begin{bmatrix}
+    2 * 1 & 2 * 2 \\
+    2 * 3 & 2 * 4
+\end{bmatrix}
+\]
+
+Matrix-matrix multiplication:
+
+You can only multiply two matrices if the number of columns on the left-hand side matrix is equal to the number of rows on the right-hand side matrix.
+
+Matrix multiplication is not commutative that is 
+\[
+A \cdot B \neq B \cdot A
+\]
+
+Matrix-Vector multiplication:
+
+Identity matrix
+
+\[
+\begin{bmatrix}
+    1 & 0 & 0 & 0 \\
+    0 & 1 & 0 & 0 \\
+    0 & 0 & 1 & 0 \\
+    0 & 0 & 0 & 1
+\end{bmatrix}
+\]
+
+Scale Matrix:
+
+\[
+\begin{bmatrix}
+    s1 & 0 & 0 & 0 \\
+    0 & s2 & 0 & 0 \\
+    0 & 0 & s3 & 0 \\
+    0 & 0 & 0 & 1
+\end{bmatrix} \cdot \begin{pmatrix}
+    x \\
+    y \\
+    z \\
+    1
+\end{pmatrix} = \begin{pmatrix}
+    s1 * x \\
+    s2 * y \\
+    s3 * z \\
+    1
+\end{pmatrix}
+\]
+
+Translation Matrix:
+
+\[
+\begin{pmatrix}
+    1 & 0 &0 & t_x \\
+    0 & 1 & 0 & t_y \\
+    0 & 0 & 1 & t_z \\
+    0 & 0 & 0 & 1
+\end{pmatrix} \cdot \begin{bmatrix}
+    x \\
+    y \\
+    z \\
+    1
+\end{bmatrix} = \begin{bmatrix}
+    x + t_x \\
+    y + t_y \\
+    z + t_z \\
+    1
+\end{bmatrix}
+\]
+
+\end{document}
+
+

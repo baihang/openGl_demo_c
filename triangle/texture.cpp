@@ -3,6 +3,10 @@
 #include <iostream>
 #include "../include/stb_image.h"
 #include "../include/shader.h"
+#include "../include/glm/glm.hpp"
+#include "../include/glm/gtc/matrix_transform.hpp"
+#include "../include/glm/gtc/type_ptr.hpp"
+
 
 class TextureShader
 {
@@ -50,10 +54,12 @@ public:
         texture1 = textureCreate("res/wood_image.jpg");
         texture2 = textureCreate("res/awesomeface.png", true);
 
-        //tell OpenGL to which texture unit each shader sampler belongs to by setting each sampler using glUniform1i
+        // tell OpenGL to which texture unit each shader sampler belongs to by setting each sampler using glUniform1i
         myShader.use();
         myShader.setInt("ourTexture", 0);
         myShader.setInt("ourTexture2", 1);
+
+        transform();
     }
 
     unsigned int textureCreate(const char *fileName, bool alpha = false)
@@ -94,6 +100,19 @@ public:
         return texture;
     }
 
+    void transform()
+    {
+        glm::mat4 trans = glm::mat4(1.0f);
+        // trans = glm::translate(trans, glm::vec3(1.0f, 1.0f, 0.0f));
+        trans = glm::rotate(trans, (float)glfwGetTime(), glm::vec3(0.0, 0.0, 1.0));
+        trans = glm::scale(trans, glm::vec3(0.5, 0.5, 0.5));
+        unsigned int transformLoc = glGetUniformLocation(myShader.ID, "transform");
+
+        //The second argument tells OpenGL how many matrices we'd like to send
+        //The third argument asks us if we want to transpose our matrix, that is to swap the columns and rows
+        glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(trans));
+    }
+
     void draw()
     {
         glActiveTexture(GL_TEXTURE0);
@@ -102,9 +121,13 @@ public:
         glActiveTexture(GL_TEXTURE1);
         glBindTexture(GL_TEXTURE_2D, texture2);
 
+        transform();
+
+
         myShader.use();
         glBindVertexArray(VAO);
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+
     }
 
     ~TextureShader()
