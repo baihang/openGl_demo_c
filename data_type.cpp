@@ -49,4 +49,11 @@
  * your thumb should point towards the positive x-axis, the pointing finger towards the positive y-axis and your middle finger towards the positive z-axis.
  * 
  * 
+ * camera space
+ * To define a camera we need its position in world space, the direction it's looking at, a vector pointing to the right and a vector pointing upwards from the camera
+ * 
+ * Look At:
+ * create a matrix with those 3 axes plus a translation vector and you can transform any vector to that coordinate space by multiplying it with this matrix.
+ * 
+ * 
  */

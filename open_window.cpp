@@ -10,9 +10,11 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height){
  
 }
 
-void processInput(GLFWwindow* window){
+void processInput(GLFWwindow* window, TextureShader* texture){
     if(glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS){
         glfwSetWindowShouldClose(window, true);
+    }else {
+        texture->input(window);
     }
 }
 
@@ -45,9 +47,8 @@ int main(){
 
     TextureShader texture = TextureShader();
 
-
     while(!glfwWindowShouldClose(window)){
-        processInput(window);
+        processInput(window, &texture);
         //render
         //glClearColor is a state-setting funcation
         //glClear is a state-using funcation
