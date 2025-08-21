@@ -52,7 +52,7 @@ int main(){
         //glClearColor is a state-setting funcation
         //glClear is a state-using funcation
         glClearColor(0.5f, 0.3f, 0.3f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         texture.draw();
 

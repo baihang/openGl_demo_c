@@ -7,6 +7,10 @@
 #include <sstream>
 #include <fstream>
 
+#include "glm/glm.hpp"
+#include "glm/gtc/matrix_transform.hpp"
+#include "glm/gtc/type_ptr.hpp"
+
 class Shader
 {
 private:
@@ -30,6 +34,13 @@ public:
     void setFloat(const std::string &name, float value) const
     {
         glUniform1f(glGetUniformLocation(ID, name.c_str()), value);
+    }
+
+    void setMatrix4(const std::string &name, glm::mat4 value) const
+    {
+        //The second argument tells OpenGL how many matrices we'd like to send
+        //The third argument asks us if we want to transpose our matrix, that is to swap the columns and rows
+        glUniformMatrix4fv(glGetUniformLocation(ID, name.c_str()), 1, GL_FALSE, glm::value_ptr(value));
     }
 };
 
