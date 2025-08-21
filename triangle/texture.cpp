@@ -20,6 +20,12 @@ class TextureShader
     float deltaTime = 0.0f;
     float lastFrame = 0.0f;
 
+    glm::mat4 model = glm::mat4(1.0f);
+    glm::mat4 view = glm::mat4(1.0f);
+    glm::mat4 projection = glm::mat4(1.0f);
+
+    float pitch, yaw;
+
 
 public:
     TextureShader()
@@ -163,12 +169,30 @@ public:
         }
     }
 
+
+    void mouse(float xpos, float ypos){
+        yaw += xpos;
+        pitch += ypos;
+
+        if(pitch > 89.0f)
+            pitch = 89.0f;
+        if(pitch < -89.0f)
+            pitch = -89.0f;
+
+        glm::vec3 direction;
+        direction.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
+        direction.y = sin(glm::radians(pitch));
+        direction.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
+        cameraFront = glm::normalize(direction);
+    }
+
+    float fov = 45.0f;
+    void scroll(float f){
+        fov = f;
+    }
+
     void transform()
     {
-        glm::mat4 model = glm::mat4(1.0f);
-        glm::mat4 view = glm::mat4(1.0f);
-        glm::mat4 projection = glm::mat4(1.0f);
-
         model = glm::rotate(model, (float)glfwGetTime() *  glm::radians(50.0f), glm::vec3(1.0f, 0.5f, 0.0f));
         // const float radius = 10.0f;
         // float camX = sin(glfwGetTime()) * radius;
@@ -179,7 +203,7 @@ public:
         //     glm::vec3(0.0f, 1.0f, 0.0f)
         // );
         view = glm::lookAt(cameraPos, cameraPos + cameraFront, cameraUp);
-        projection = glm::perspective(glm::radians(45.0f), 800.0f / 600.0f, 0.1f, 100.0f);
+        projection = glm::perspective(glm::radians(fov), 800.0f / 600.0f, 0.1f, 100.0f);
         
         myShader.setMatrix4("view", view);
         myShader.setMatrix4("projection", projection);

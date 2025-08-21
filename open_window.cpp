@@ -18,6 +18,39 @@ void processInput(GLFWwindow* window, TextureShader* texture){
     }
 }
 
+float lastX = 400, lastY = 300;
+const float sensitivity = 0.1f;
+TextureShader *outTexture;
+bool firstMouse = true;
+
+void mouse_callback(GLFWwindow* window, double xpos, double ypos){
+    if(firstMouse){
+        lastX = xpos;
+        lastY = ypos;
+        firstMouse = false;
+        return;
+    }
+    std::cout << "mouse_callback xpos = " << xpos << " ypos = " << ypos << std::endl;
+    float xoffset = xpos - lastX;
+    float yoffset = lastY - ypos;
+    lastX = xpos;
+    lastY = ypos;
+
+    xoffset *= sensitivity;
+    yoffset *= sensitivity;
+    outTexture->mouse(xoffset, yoffset);
+}
+
+float fov = 45.0f;
+void scroll_callback(GLFWwindow* window, double xoffset, double yoffset){
+    fov -= (float)yoffset;
+    if(fov < 1.0f)
+        fov = 1.0f;
+    if(fov > 45.0f)
+        fov = 45.0f;
+    outTexture->scroll(fov);
+}
+
 int main(){
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -45,7 +78,14 @@ int main(){
 
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
+    glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+    glfwSetCursorPosCallback(window, mouse_callback);
+    glfwSetScrollCallback(window, scroll_callback);
+
+
+
     TextureShader texture = TextureShader();
+    outTexture = &texture;
 
     while(!glfwWindowShouldClose(window)){
         processInput(window, &texture);
