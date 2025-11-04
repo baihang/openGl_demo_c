@@ -65,6 +65,10 @@ Shader::Shader(const char *vertexPath, const char *fragmentPath)
 
         vertexCode = vertexStream.str();
         fragmentCode = fragmentStream.str();
+
+        std::cout << "vertexCode =>  "<< vertexCode <<std::endl;
+        std::cout << "fragmentCode =>  "<< fragmentCode <<std::endl;
+
     }
     catch (const std::exception &e)
     {

@@ -3,6 +3,8 @@
 #include <stdio.h>
 #include <iostream>
 #include "triangle/texture.cpp"
+#include "include/light.h"
+#include "triangle/Grid.cpp"
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height){
     glViewport(0, 0, width, height);
@@ -22,6 +24,8 @@ float lastX = 400, lastY = 300;
 const float sensitivity = 0.1f;
 TextureShader *outTexture;
 bool firstMouse = true;
+float angle = 0.0f;
+
 
 void mouse_callback(GLFWwindow* window, double xpos, double ypos){
     if(firstMouse){
@@ -30,7 +34,11 @@ void mouse_callback(GLFWwindow* window, double xpos, double ypos){
         firstMouse = false;
         return;
     }
-    std::cout << "mouse_callback xpos = " << xpos << " ypos = " << ypos << std::endl;
+    if(angle > 3.1415){
+        angle = 0.0;
+    }
+    angle += 0.02;
+    std::cout << "mouse_callback xpos = " << xpos << " ypos = " << ypos << " angle = " << angle<< std::endl;
     float xoffset = xpos - lastX;
     float yoffset = lastY - ypos;
     lastX = xpos;
@@ -48,6 +56,11 @@ void scroll_callback(GLFWwindow* window, double xoffset, double yoffset){
         fov = 1.0f;
     if(fov > 45.0f)
         fov = 45.0f;
+    if(angle > 3.1415){
+        angle = 0.0;
+    }
+    angle += 0.02;
+    
     outTexture->scroll(fov);
 }
 
@@ -79,13 +92,16 @@ int main(){
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-    glfwSetCursorPosCallback(window, mouse_callback);
+    // glfwSetCursorPosCallback(window, mouse_callback);
     glfwSetScrollCallback(window, scroll_callback);
 
 
 
     TextureShader texture = TextureShader();
     outTexture = &texture;
+    Light light = Light();
+    Grid grid = Grid();
+
 
     while(!glfwWindowShouldClose(window)){
         processInput(window, &texture);
@@ -95,8 +111,9 @@ int main(){
         glClearColor(0.5f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        texture.draw();
-
+        // texture.draw();
+        // light.draw(texture.view, texture.projection);
+        grid.draw(angle);
         //end
         glfwPollEvents();
         glfwSwapBuffers(window);
